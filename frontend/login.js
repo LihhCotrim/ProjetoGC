@@ -30,6 +30,8 @@ async function login() {
             return;
         }
 
+        
+
         // Salva os dados do usuário no navegador
         // Comentário para ver no código 2
         localStorage.setItem(
@@ -42,12 +44,12 @@ async function login() {
             dados.usuario.nome || ""
         );
 
-        alert(dados.mensagem || "Login realizado com sucesso!");
+        // alert(dados.mensagem || "Login realizado com sucesso!");
 
-        window.location.href = "rotina.html";
+        window.location.href = "inicio-rotina.html";
 
     } catch (erro) {
         console.error("Erro ao fazer login:", erro);
         alert("Não foi possível conectar ao servidor. Verifique se ele está ligado.");
     }
-} 
+}
