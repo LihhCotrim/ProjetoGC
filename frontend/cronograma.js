@@ -1,7 +1,6 @@
 console.log("cronograma.js carregado");
 
-// Respostas salvas pelo questionário
-const respostasSalvas = localStorage.getItem("respostasGlowCare");
+//Usuário conectado
 const usuarioSalvo = localStorage.getItem("usuario");
 
 // Elementos da página
@@ -201,35 +200,35 @@ const limpezaManha = criarPasso(
     "1. Limpeza da manhã",
     produtos.limpeza,
     "Como fazer: umedeça o rosto com água em temperatura confortável. Aplique o limpador facial suave conforme as instruções do rótulo, massageando delicadamente com as pontas dos dedos, sem esfregar. Enxágue bem e seque encostando uma toalha limpa, sem friccionar. Evite água muito quente.",
-    2
+    
 );
 
 const hidratacaoManha = criarPasso(
     "2. Hidratação",
     produtos.hidratante,
     "Como fazer: com a pele limpa, aplique uma camada fina de hidratante no rosto e espalhe suavemente. Use a quantidade indicada no rótulo e evite a região dos olhos, a menos que o produto seja apropriado para ela. Aguarde o produto se acomodar antes da próxima etapa.",
-    1
+    
 );
 
 const protecaoSolar = criarPasso(
     "3. Proteção solar",
     produtos.protetor,
     "Como fazer: aplique protetor solar de amplo espectro, FPS 30 ou superior, nas áreas expostas, incluindo rosto, orelhas e pescoço. Use quantidade suficiente conforme o rótulo, sem esquecer áreas próximas à linha do cabelo. Aplique antes da exposição solar e reaplique conforme as instruções do produto, especialmente após suor intenso, banho ou contato com água.",
-    2
+    
 );
 
 const limpezaNoite = criarPasso(
     "1. Limpeza noturna",
     produtos.limpeza,
     "Como fazer: lave as mãos e umedeça o rosto. Utilize o limpador facial suave conforme o rótulo, massageando delicadamente para remover resíduos, oleosidade e maquiagem leve, se houver. Enxágue completamente e seque sem esfregar. Se usar maquiagem resistente à água, escolha um removedor adequado e siga as instruções dele.",
-    2
+    
 );
 
 const hidratacaoNoite = criarPasso(
     "2. Hidratação noturna",
     produtos.hidratante,
     "Como fazer: após a limpeza, aplique uma camada fina de hidratante no rosto, seguindo a quantidade indicada no rótulo. Espalhe com movimentos suaves, sem esfregar. Dê atenção às áreas que costumam ficar ressecadas, sem aplicar mais produto do que o necessário.",
-    1
+    
 );
 
 passosManha = [
@@ -505,11 +504,35 @@ const opcoesValidas = [
     ["Sim, todos os dias", "Às vezes", "Não, estou começando agora"]
 ];
 
-if (!respostasSalvas) {
-    mostrarErro();
-} else {
+async function buscarRotina() {
+
+    let usuario = null;
+
     try {
-        const respostas = JSON.parse(respostasSalvas);
+        usuario = JSON.parse(usuarioSalvo || "null");
+    } catch (erro) {
+        console.error("Erro ao identificar usuário:", erro);
+    }
+
+    if (!usuario || !usuario.id) {
+        mostrarErro();
+        return;
+    }
+
+    try {
+
+        const resposta = await fetch(
+            `http://localhost:3000/buscar-rotina/${usuario.id}`
+        );
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.respostas) {
+            mostrarErro();
+            return;
+        }
+
+        const respostas = dados.respostas;
 
         const respostasValidas =
             Array.isArray(respostas) &&
@@ -524,8 +547,14 @@ if (!respostasSalvas) {
             console.error("Respostas inválidas:", respostas);
             mostrarErro();
         }
+
     } catch (erro) {
-        console.error("Erro ao ler as respostas:", erro);
+
+        console.error("Erro ao buscar rotina:", erro);
         mostrarErro();
+
     }
 }
+
+// Buscar rotina ao abrir a página
+buscarRotina();
