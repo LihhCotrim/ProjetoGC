@@ -20,11 +20,12 @@
             <a href="index.html">Início</a>
             <a href="produtos.html">Produtos</a>
             <a href="dicas.html">Dicas</a>
+            <button type="button" id="botaoSair">Sair da conta</button>
         </nav>
     </header>
     <div id="areaUsuario" hidden>
         <span id="nomeUsuario"></span>
-        <button type="button" id="botaoSair">Sair da conta</button>
+        
     </div>
     
     <a href="login.html" id="linkLogin">Entrar</a>
@@ -53,8 +54,19 @@
             <div id="opcoes"></div>
 
             <div class="botoes-rotina">
+
+                <button
+                    type="button"
+                    id="cancelarQuestionario"
+                    class="botao-secundario"
+                    onclick="window.location.href='inicio-rotina.html'">
+                    Cancelar e voltar
+                </button>
+            
                 <button id="voltar" type="button">Voltar</button>
+            
                 <button id="proximo" type="button">Próximo</button>
+            
             </div>
 
             <div id="resultado" hidden></div>
