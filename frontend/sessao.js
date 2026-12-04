@@ -11,7 +11,6 @@ function obterUsuarioLogado() {
         console.error("Erro ao carregar usuário:", erro);
     }
 
-    // Compatibilidade com o nome salvo separadamente
     const nomeSalvo = localStorage.getItem("usuarioNome");
 
     if (nomeSalvo) {
@@ -25,20 +24,34 @@ function sairDaConta() {
     localStorage.removeItem("usuario");
     localStorage.removeItem("usuarioNome");
 
-    window.location.href = "login.html";
+    window.location.href = "index.html";
 }
 
 function atualizarSessao() {
+
     const usuario = obterUsuarioLogado();
 
     const areaUsuario = document.getElementById("areaUsuario");
     const nomeUsuario = document.getElementById("nomeUsuario");
     const botaoSair = document.getElementById("botaoSair");
     const linkLogin = document.getElementById("linkLogin");
+    const linkMinhaRotina = document.getElementById("linkMinhaRotina");
 
     if (usuario) {
+
         if (areaUsuario) {
-            areaUsuario.hidden = false;
+
+            const paginaAtual = window.location.pathname
+                .split("/")
+                .pop() || "index.html";
+        
+            const paginasComSaudacao = [
+                "index.html",
+                "inicio-rotina.html",
+                "cronograma.html"
+            ];
+        
+            areaUsuario.hidden = !paginasComSaudacao.includes(paginaAtual);
         }
 
         if (nomeUsuario) {
@@ -47,19 +60,34 @@ function atualizarSessao() {
         }
 
         if (botaoSair) {
+            botaoSair.style.display = "inline-block";
             botaoSair.onclick = sairDaConta;
         }
 
         if (linkLogin) {
-            linkLogin.hidden = true;
+            linkLogin.style.display = "none";
         }
+
+        if (linkMinhaRotina) {
+            linkMinhaRotina.style.display = "inline-block";
+        }
+
     } else {
+
         if (areaUsuario) {
             areaUsuario.hidden = true;
         }
 
+        if (botaoSair) {
+            botaoSair.style.display = "none";
+        }
+
         if (linkLogin) {
-            linkLogin.hidden = false;
+            linkLogin.style.display = "inline-block";
+        }
+
+        if (linkMinhaRotina) {
+            linkMinhaRotina.style.display = "none";
         }
     }
 }
