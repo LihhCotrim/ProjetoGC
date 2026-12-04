@@ -197,15 +197,55 @@ voltar.onclick = () => {
 
 // RESULTADO
 
-function criarRotina() {
-    // Salvar todas as respostas do questionário
-    localStorage.setItem(
-        "respostasGlowCare",
-        JSON.stringify(respostas)
+async function criarRotina() {
+
+    const usuario = JSON.parse(
+        localStorage.getItem("usuario") || "null"
     );
 
-    // Ir para a página do cronograma
-    window.location.href = "cronograma.html";
+    if (!usuario || !usuario.id) {
+        alert("Faça login para salvar sua rotina.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+
+        const resposta = await fetch(
+            "http://localhost:3000/salvar-rotina",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    usuarioId: usuario.id,
+                    respostas: respostas
+                })
+            }
+        );
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            alert(dados.mensagem || "Erro ao salvar sua rotina.");
+            return;
+        }
+
+        // Salvamento temporário para manter o cronograma atual funcionando
+        localStorage.setItem(
+            "respostasGlowCare",
+            JSON.stringify(respostas)
+        );
+
+        window.location.href = "cronograma.html";
+
+    } catch (erro) {
+
+        console.error("Erro ao salvar rotina:", erro);
+        alert("Não foi possível conectar ao servidor.");
+
+    }
 }
 
 // INICIAR
