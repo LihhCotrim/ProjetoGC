@@ -1271,3 +1271,282 @@ body{
     color: white;
     cursor: pointer;
 }
+
+/* ============================= */
+/* MINHA ÁREA GLOW CARE           */
+/* ============================= */
+
+.area-pessoal {
+    padding: 30px 8% 70px;
+}
+
+.boas-vindas-area {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.subtitulo-area {
+    color: #79549b;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.boas-vindas-area h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 20px 0;
+}
+
+.boas-vindas-area p,
+.descricao-area {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.rotina-salva,
+.descobrir-area {
+    background: rgba(255,255,255,0.75);
+    border: 2px solid #20152b;
+    border-radius: 30px;
+    padding: 40px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.rotina-salva h2,
+.conteudo-area h2,
+.descobrir-area h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.rotina-salva p,
+.descobrir-area p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.botoes-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.botao-area {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: #20152b;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao-area:hover {
+    transform: translateY(-3px);
+}
+
+.botao-area.secundario {
+    background: transparent;
+    color: #20152b;
+    border: 2px solid #20152b;
+}
+
+.conteudo-area {
+    text-align: center;
+    padding: 55px 0;
+}
+
+.descricao-area {
+    margin-bottom: 30px;
+}
+
+.cards-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card-area {
+    width: 280px;
+    padding: 30px;
+    background: rgba(255,255,255,0.75);
+    border: 2px solid #20152b;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.card-area:hover {
+    transform: translateY(-6px);
+}
+
+.card-area span {
+    font-size: 35px;
+}
+
+.card-area h3 {
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.card-area p {
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+
+    .area-pessoal {
+        padding: 20px 5% 45px;
+    }
+
+    .rotina-salva,
+    .descobrir-area {
+        padding: 30px 20px;
+    }
+
+    .rotina-salva h2,
+    .conteudo-area h2,
+    .descobrir-area h2 {
+        font-size: 26px;
+    }
+
+    .card-area {
+        width: 100%;
+    }
+}
+
+/* PÁGINA INICIAL DA ROTINA */
+
+.inicio-rotina {
+    min-height: 70vh;
+    padding: 50px 8%;
+}
+
+.caixa-inicio-rotina {
+    max-width: 850px;
+    margin: 20px auto 50px;
+    padding: 55px 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid #20152b;
+    border-radius: 30px;
+    animation: aparecer 1s ease;
+}
+
+.subtitulo-inicio {
+    color: #79549b;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.caixa-inicio-rotina h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 20px 0;
+}
+
+.caixa-inicio-rotina > p {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.acoes-inicio-rotina {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.acoes-inicio-rotina button {
+    margin-top: 0;
+    cursor: pointer;
+}
+
+.acoes-inicio-rotina .botao-secundario {
+    background: transparent;
+    color: #20152b;
+    border: 2px solid #20152b;
+}
+
+.destaques-inicio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.destaques-inicio article {
+    padding: 28px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #c5add8;
+    border-radius: 22px;
+}
+
+.destaques-inicio h2 {
+    margin-bottom: 12px;
+    font-size: 23px;
+}
+
+.destaques-inicio p {
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    .inicio-rotina {
+        padding: 25px 5%;
+    }
+
+    .caixa-inicio-rotina {
+        padding: 35px 20px;
+    }
+
+    .destaques-inicio {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* AVISO DE RESPONSABILIDADE */
+
+.aviso-responsabilidade {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #c5add8;
+    border-left: 5px solid #79549b;
+    border-radius: 18px;
+    line-height: 1.7;
+}
+
+.aviso-responsabilidade h2 {
+    color: #79549b;
+    margin-bottom: 18px;
+    font-size: 23px;
+}
+
+.aviso-responsabilidade p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+@media (max-width: 700px) {
+    .aviso-responsabilidade {
+        margin: 25px 5%;
+        padding: 22px;
+    }
+
+    .aviso-responsabilidade h2 {
+        font-size: 20px;
+    }
+} 
+
+.lista-passos{
+    list-style: none;
+    padding-left: 0;
+}
