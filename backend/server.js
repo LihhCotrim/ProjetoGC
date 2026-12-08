@@ -117,7 +117,7 @@ app.post("/login", (req, res) => {
         async (erro, usuario) => {
 
 
-            if(erro){
+        if(erro){
 
                 return res.status(500).json({
 
@@ -165,10 +165,10 @@ app.post("/login", (req, res) => {
                 mensagem:"Login realizado com sucesso! 💜",
 
                 usuario:{
-                    nome:usuario.nome,
-                    email:usuario.email
+                    id: usuario.id,
+                    nome: usuario.nome,
+                    email: usuario.email
                 }
-
             });
 
 
@@ -176,6 +176,86 @@ app.post("/login", (req, res) => {
 
     );
 
+
+});
+
+/* SALVAR OU ATUALIZAR A ROTINA */
+
+app.post("/salvar-rotina", (req, res) => {
+
+    const { usuarioId, respostas } = req.body;
+
+    if (!usuarioId || !Array.isArray(respostas) || respostas.length !== 5) {
+        return res.status(400).json({
+            mensagem: "Dados da rotina inválidos."
+        });
+    }
+
+    const respostasJSON = JSON.stringify(respostas);
+
+    db.run(
+        `
+        INSERT INTO respostas_rotina (usuario_id, respostas)
+        VALUES (?, ?)
+        ON CONFLICT(usuario_id)
+        DO UPDATE SET respostas = excluded.respostas
+        `,
+        [usuarioId, respostasJSON],
+        function (erro) {
+
+            if (erro) {
+                console.error("Erro ao salvar rotina:", erro);
+
+                return res.status(500).json({
+                    mensagem: "Não foi possível salvar sua rotina."
+                });
+            }
+
+            res.json({
+                mensagem: "Rotina salva com sucesso! 💜"
+            });
+
+        }
+    );
+
+});
+
+
+/* BUSCAR A ROTINA DO USUÁRIO */
+
+app.get("/buscar-rotina/:usuarioId", (req, res) => {
+
+    const usuarioId = req.params.usuarioId;
+
+    db.get(
+        `
+        SELECT respostas
+        FROM respostas_rotina
+        WHERE usuario_id = ?
+        `,
+        [usuarioId],
+        (erro, resultado) => {
+
+            if (erro) {
+                console.error("Erro ao buscar rotina:", erro);
+
+                return res.status(500).json({
+                    mensagem: "Erro ao buscar sua rotina."
+                });
+            }
+
+            if (!resultado) {
+                return res.json({
+                    respostas: null
+                });
+            }
+
+            res.json({
+                respostas: JSON.parse(resultado.respostas)
+            });
+
+        }
+    );
 
 });
 
