@@ -1550,3 +1550,25 @@ body{
     list-style: none;
     padding-left: 0;
 }
+
+.aviso-dermatologico {
+    background: rgba(255, 255, 255, 0.85);
+    border-left: 5px solid #9b79bd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin: 25px auto;
+    max-width: 1100px;
+    color: #493957;
+}
+
+.aviso-dermatologico h2 {
+    color: #765493;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.aviso-dermatologico p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
